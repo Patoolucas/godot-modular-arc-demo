@@ -28,7 +28,11 @@ func _shoot_charged(direction : Vector2, charge_ratio : float) -> void:
 	get_tree().root.add_child(projectile)
 
 	projectile.HurtboxComp.Owner = self.Owner
+	projectile.HurtboxComp.Damage = int(50 * charge_ratio)
 	projectile.ConstantVelocityComp.Speed = 50 + 200 * charge_ratio
 	projectile.ConstantVelocityComp.Direction = direction
 	projectile.IsCharged = true
 	projectile.KnockbackForce = 300 * charge_ratio
+	# Scale the whole projectile node so visual and collision grow together
+	var s = 1.0 + 3.0 * charge_ratio
+	projectile.scale = Vector2(s, s)
