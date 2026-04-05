@@ -9,12 +9,26 @@ func _ready() -> void:
 
 func _shoot(direction : Vector2) -> void:
 	var projectile = self.ProjectileScene.instantiate()
-	
+
 	projectile.global_position = self.Owner.global_position
 	projectile.Owner = self.Owner
-	
+
 	get_tree().root.add_child(projectile)
-	
+
 	projectile.HurtboxComp.Owner = self.Owner
 	projectile.ConstantVelocityComp.Speed = 50
 	projectile.ConstantVelocityComp.Direction = direction
+
+func _shoot_charged(direction : Vector2, charge_ratio : float) -> void:
+	var projectile = self.ProjectileScene.instantiate()
+
+	projectile.global_position = self.Owner.global_position
+	projectile.Owner = self.Owner
+
+	get_tree().root.add_child(projectile)
+
+	projectile.HurtboxComp.Owner = self.Owner
+	projectile.ConstantVelocityComp.Speed = 50 + 200 * charge_ratio
+	projectile.ConstantVelocityComp.Direction = direction
+	projectile.IsCharged = true
+	projectile.KnockbackForce = 300 * charge_ratio
